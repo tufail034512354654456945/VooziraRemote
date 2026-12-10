@@ -1,0 +1,17 @@
+Voozira Remote - AnyDesk ki tarah
+==================================
+1. Dono computers par VooziraRemote-Setup.exe chalayein. Ye khud install
+   ho jayega (Desktop + Start Menu shortcut ban jayega) aur app khul jayegi.
+2. App khulte hi "Your Address" mein 9-digit ID khud bani hui nazar aayegi.
+   ID banana nahi padta.
+3. Dusra banda apni app mein "Remote Computer" mein ye ID likh kar
+   Connect dabaye.
+4. Aapke paas Accept / Reject aayega. Accept ke baghair connection nahi hoga.
+5. Screen puri (full screen) show hogi. Mouse aur keyboard chalega.
+6. Connection khud nahi tootega. Internet rukay to khud dobara jud jayega.
+   Disconnect sirf Disconnect dabane par hoga.
+7. Uninstall: Windows Settings > Apps > Voozira Remote > Uninstall.
+
+Note: Agar Windows SmartScreen "Windows protected your PC" dikhaye to
+"More info" > "Run anyway" dabayein. Ye is liye aata hai ke file par
+paid company signature (code-signing certificate) nahi hai.

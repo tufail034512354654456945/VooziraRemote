@@ -1,0 +1,40 @@
+{
+ "FixedFileInfo": {
+  "FileVersion": {
+   "Major": 1,
+   "Minor": 1,
+   "Patch": 0,
+   "Build": 0
+  },
+  "ProductVersion": {
+   "Major": 1,
+   "Minor": 1,
+   "Patch": 0,
+   "Build": 0
+  },
+  "FileFlagsMask": "3f",
+  "FileFlags": "00",
+  "FileOS": "040004",
+  "FileType": "01",
+  "FileSubType": "00"
+ },
+ "StringFileInfo": {
+  "Comments": "Remote computer access with permission. Connection only after Accept.",
+  "CompanyName": "Voozira",
+  "FileDescription": "Voozira Remote",
+  "FileVersion": "1.1.0.0",
+  "InternalName": "VooziraRemote",
+  "LegalCopyright": "Copyright (c) 2026 Voozira",
+  "OriginalFilename": "VooziraRemote.exe",
+  "ProductName": "Voozira Remote",
+  "ProductVersion": "1.1.0.0"
+ },
+ "VarFileInfo": {
+  "Translation": {
+   "Lang": "0409",
+   "Charset": "04b0"
+  }
+ },
+ "IconPath": "icon.ico",
+ "ManifestPath": "app.manifest"
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Voozira Remote Viewer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:Segoe UI,Arial;background:#0f172a;color:#fff;text-align:center;padding:24px}
+button{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer}
+button.red{background:#dc2626}input{font-size:22px;padding:10px;border-radius:10px;border:0;text-align:center;letter-spacing:3px}
+#screen{max-width:100%;border-radius:10px;background:#000;cursor:default}</style></head><body>
+<h1>Voozira Remote Viewer</h1>
+<p>9-digit code likhein. Dusre bande ko Accept karna hoga.</p>
+<input id="code" maxlength="9" placeholder="9-digit code"> <button onclick="join()">Connect</button>
+<button class="red" onclick="disconnect()">Disconnect</button>
+<div id="status"></div><br><img id="screen" style="display:none" tabindex="0">
+<script>
+const RELAY='https://voozira.com/remote/relay.php';let code='',token='';
+async function relay(a,b){const r=await fetch(RELAY+'?action='+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return r.json()}
+async function join(){code=document.getElementById('code').value.replace(/\D/g,'');
+ const m=await relay('viewer_join',{code});if(!m.ok){alert(m.error||'Code ghalat');return}
+ token=m.viewer_token;document.getElementById('status').textContent='Accept ka intezar...';poll()}
+async function poll(){try{const s=await relay('status',{code,token});
+ if(s.status==='connected'){document.getElementById('status').textContent='Connected';
+  const i=document.getElementById('screen');i.style.display='block';i.focus();frame();return}
+ document.getElementById('status').textContent='Status: '+(s.status||'reconnecting');
+ }catch(e){document.getElementById('status').textContent='Reconnecting...'}
+ setTimeout(poll,1000)}
+function frame(){const i=document.getElementById('screen');const n=()=>setTimeout(frame,150);
+ i.onload=n;i.onerror=()=>{document.getElementById('status').textContent='Reconnecting...';n()};
+ // frame via POST not possible in img; use token in header impossible, so fetch blob
+ fetch(RELAY+'?action=frame_get',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,token})})
+  .then(r=>r.blob()).then(b=>{i.src=URL.createObjectURL(b);n()}).catch(n)}
+async function disconnect(){await relay('disconnect',{code,token});location.reload()}
+const img=document.getElementById('screen');
+function pos(e){const r=img.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
+function send(ev){relay('input_send',{code,token,event:ev})}
+img.addEventListener('mousemove',e=>send({type:'move',...pos(e)}));
+img.addEventListener('mousedown',e=>{img.focus();send({type:'down',button:e.button,...pos(e)})});
+img.addEventListener('mouseup',e=>send({type:'up',button:e.button,...pos(e)}));
+img.addEventListener('wheel',e=>{e.preventDefault();send({type:'wheel',delta:e.deltaY})},{passive:false});
+img.addEventListener('keydown',e=>{e.preventDefault();send({type:'key',key:e.key,down:true})});
+img.addEventListener('keyup',e=>{e.preventDefault();send({type:'key',key:e.key,down:false})});
+img.addEventListener('contextmenu',e=>e.preventDefault());
+</script></body></html>

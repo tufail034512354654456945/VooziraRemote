@@ -1,0 +1,5 @@
+*.exe
+*.syso
+installer/payload.exe
+remote_data/
+.env
